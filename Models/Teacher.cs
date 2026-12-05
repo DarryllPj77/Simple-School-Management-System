@@ -1,26 +1,43 @@
-﻿namespace Simple_School_Management_System.Models
+namespace Simple_School_Management_System.Models
 {
-    // Parent / Base Class
-    public class Teacher
+    public class Teacher : Person
     {
         #region -- Properties --
 
-        public int TeacherId { get; set; }
-        public string FullName { get; set; } = "";
-        public string SubjectSpecialty { get; set; } = "";
+        public int TeacherId { get; }
+        public string SubjectSpecialty { get; private set; } = string.Empty;
+        public string YearHandling { get; private set; } = string.Empty;
 
         #endregion
 
-        #region -- Constructors Parameters --
+        #region -- Constructor Parameters --
 
-        public Teacher(int teacherid, string fullname, string subjectspecialty)
+        public Teacher(int teacherId, string fullName, int age, string subjectSpecialty, string yearHandling)
+            : base(fullName, age)
         {
-            TeacherId = teacherid;
-            FullName = fullname;
-            SubjectSpecialty = subjectspecialty;
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(teacherId);
+            TeacherId = teacherId;
+
+            ChangeSpecialty(subjectSpecialty);
+            UpdateYearHandling(yearHandling);
         }
 
         #endregion
 
+        #region -- Methods --
+
+        public void ChangeSpecialty(string specialty)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(specialty);
+            SubjectSpecialty = specialty.Trim();
+        }
+
+        public void UpdateYearHandling(string newYearHandling)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(newYearHandling);
+            YearHandling = newYearHandling.Trim();
+        }
+
+        #endregion
     }
 }

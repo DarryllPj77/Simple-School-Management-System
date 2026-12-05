@@ -1,35 +1,42 @@
-﻿using Simple_School_Management_System.Models;
+using Simple_School_Management_System.Models;
 
 namespace Simple_School_Management_System
 {
     public class Program
     {
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
+            #region -- Task 1: Create the Console Project --
 
-            #region -- Task 3: Define the Student Class --
-
-            // Cannot Run since we already have constructor implemented in task 4
-
-            // 1. Instantiate Student
-            //Student student = new Student
-            //{
-            //    StudentId = 1001,
-            //    FullName = "Juan Dela Cruz",
-            //    Age = 16
-            //};
-
-            //// 2. Read and display each property
-            //Console.WriteLine($"Student ID: {student.StudentId}");
-            //Console.WriteLine($"Full Name: {student.FullName}");
-            //Console.WriteLine($"Age: {student.Age}");
+            // Project created as a .NET console application targeting .NET 10.
+            // The generated Program.cs remains the application entry point.
 
             #endregion
 
-            #region -- Task 4: Add the Student Constructor -- 
+            #region -- Task 2: Create the Folder Structure --
 
-            Student student1 = new Student(1001, "Darryll Pajaganas", 21);
-            Student student2 = new Student(1002, "Alex Cruz", 24);
+            // Project folders: Models, Services, Interfaces, and Menus.
+            // Program.cs remains at the project root.
+
+            #endregion
+            #region -- Task 3: Define the Student Class --
+
+            // Student now inherits FullName and Age from Person.
+            // The old object initializer is retained as a note because StudentId,
+            // FullName, and Age are now protected by encapsulation.
+
+            // Student student = new Student
+            // {
+            //     StudentId = 1001,
+            //     FullName = "Juan Dela Cruz",
+            //     Age = 16
+            // };
+
+            #endregion
+            #region -- Task 4: Add the Student Constructor --
+
+            Student student1 = new Student(1001, "Darryll Pajaganas", 21, "Grade 11", "Rizal");
+            Student student2 = new Student(1002, "Alex Cruz", 24, "Grade 12", "Bonifacio");
 
             Console.WriteLine($"Student ID: {student1.StudentId}");
             Console.WriteLine($"Full Name: {student1.FullName}");
@@ -40,14 +47,233 @@ namespace Simple_School_Management_System
             Console.WriteLine($"Age: {student2.Age}");
 
             #endregion
-
             #region -- Task 5: Define Teacher Class --
 
-            Teacher teacher1 = new Teacher(1001, "Maria Santos", "Mathematics");
+            Teacher teacher1 = new Teacher(1001, "Maria Santos", 35, "Mathematics", "Grade 10");
+
+            #endregion
+            #region -- Task 6: Protect Student Identity --
+
+            // StudentId is get-only and validated by the constructor.
+            // Student invalidStudent = new Student(-1, "Alex Cruz", 16, "Grade 10", "Rizal");
+
+            #endregion
+            #region -- Task 7: Validate Student Name --
+
+            Console.WriteLine("\nTask 7: Validate Student Name");
+            student1.Rename("Alex Cruz");
+            // student1.Rename(" ");
+            Console.WriteLine($"Full Name: {student1.FullName}");
+
+            #endregion
+            #region -- Task 8: Validate Student Age --
+
+            Console.WriteLine("\nTask 8: Validate Student Age");
+            // student1.UpdateAge(4);
+            student1.UpdateAge(25);
+            Console.WriteLine($"Age: {student1.Age}");
+
+            #endregion
+            #region -- Task 9: Encapsulate Teacher Details --
+
+            Console.WriteLine("\n-- Task 9: Encapsulate Teacher Details --");
+            Teacher task9Teacher = new Teacher(1, "Jose Mari Chan", 40, "OOP", "Grade 10");
+            Console.WriteLine($"Full Name: {task9Teacher.FullName}");
+            Console.WriteLine($"Specialty Subject: {task9Teacher.SubjectSpecialty}");
+            task9Teacher.ChangeSpecialty("Science");
+            // task9Teacher.ChangeSpecialty(" ");
+            Console.WriteLine($"Update Specialty Subject: {task9Teacher.SubjectSpecialty}\n");
+
+            #endregion
+            #region -- Task 10: Verify Encapsulation Boundaries --
+
+            Student student3 = new Student(1003, "Jamie Lee", 18, "Grade 11", "Mabini");
+            Teacher teacher2 = new Teacher(1002, "Carlos Reyes", 40, "History", "Grade 8");
+
+            student3.Rename("Jamie Tan");
+            student3.UpdateAge(19);
+            teacher2.Rename("Carlos M. Reyes");
+            teacher2.ChangeSpecialty("Physics");
+
+            Console.WriteLine("Operation Checker");
+            Console.WriteLine($"{student3.FullName} age is: {student3.Age}");
+
+            string studentNameBeforeInvalidUpdate = student3.FullName;
+            int studentAgeBeforeInvalidUpdate = student3.Age;
+
+            try
+            {
+                student3.Rename(" ");
+            }
+            catch (ArgumentException)
+            {
+                bool nameUnchanged = student3.FullName == studentNameBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid student name rejected; value unchanged: {nameUnchanged}");
+            }
+
+            try
+            {
+                student3.UpdateAge(-4);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                bool ageUnchanged = student3.Age == studentAgeBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid student age rejected; value unchanged: {ageUnchanged}");
+            }
+
+            string teacherNameBeforeInvalidUpdate = teacher2.FullName;
+            string teacherSpecialtyBeforeInvalidUpdate = teacher2.SubjectSpecialty;
+
+            try
+            {
+                teacher2.Rename(" ");
+            }
+            catch (ArgumentException)
+            {
+                bool nameUnchanged = teacher2.FullName == teacherNameBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid teacher name rejected; value unchanged: {nameUnchanged}");
+            }
+
+            try
+            {
+                teacher2.ChangeSpecialty(" ");
+            }
+            catch (ArgumentException)
+            {
+                bool specialtyUnchanged = teacher2.SubjectSpecialty == teacherSpecialtyBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid teacher specialty rejected; value unchanged: {specialtyUnchanged}");
+            }
+
+            #endregion
+            #region -- Task 11: Create the Person Base Class --
+
+            Console.WriteLine("\nTask 11: Create the Person Base Class");
+            Person task11Person = new Person("Alex Cruz", 16);
+            Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
+
+            string personNameBeforeInvalidUpdate = task11Person.FullName;
+            int personAgeBeforeInvalidUpdate = task11Person.Age;
+
+            try
+            {
+                task11Person.Rename(" ");
+            }
+            catch (ArgumentException)
+            {
+                bool nameUnchanged = task11Person.FullName == personNameBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid person name rejected; value unchanged: {nameUnchanged}");
+            }
+
+            try
+            {
+                task11Person.UpdateAge(-4);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                bool ageUnchanged = task11Person.Age == personAgeBeforeInvalidUpdate;
+                Console.WriteLine($"Invalid person age rejected; value unchanged: {ageUnchanged}");
+            }
+
+            Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
 
             #endregion
 
+            #region -- Task 12: Student Inheritance --
+            Console.WriteLine("\nTask 12: Student Inheritance");
+            Student student = new Student(1001, " Alex Cruz ", 16, " Grade 10 ", " Rizal ");
+            student.Rename(" Alex Cruz ");
+            student.UpdateAge(16);
+            student.UpdateSchoolYear(" Grade 10 ");
+            student.UpdateSection(" Rizal ");
 
+            Console.WriteLine($"Student: {student.StudentId} | {student.FullName} | Age: {student.Age} | {student.SchoolYear} - {student.Section}");
+
+            try
+            {
+                student.UpdateSchoolYear(" ");
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("Blank school year rejected.");
+            }
+
+            try
+            {
+                student.UpdateSection(" ");
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("Blank section rejected.");
+            }
+
+            #endregion
+
+            #region -- Task 13: Teacher Inheritance --
+            Console.WriteLine("\nTask 13 : Teacher Inheritance");
+
+            Teacher teacher = new Teacher(501, " Maria Santos ", 35, " Mathematics ", " Grade 10 ");
+            teacher.Rename(" Maria Santos ");
+            teacher.UpdateAge(35);
+            teacher.ChangeSpecialty(" Mathematics ");
+            teacher.UpdateYearHandling(" Grade 10 ");
+
+            Console.WriteLine($"Teacher: {teacher.TeacherId} | {teacher.FullName} | Age: {teacher.Age} | {teacher.SubjectSpecialty} (Handling: {teacher.YearHandling})");
+
+            try
+            {
+                teacher.ChangeSpecialty(" ");
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("Blank specialty rejected.");
+            }
+
+            try
+            {
+                teacher.UpdateYearHandling(" ");
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("Blank year handling rejected.");
+            }
+
+            #endregion
+
+            #region -- Task 14: Use Base-Class References --
+            Console.WriteLine("\n-- Task 14: Use Base-Class References --");
+            Person personReference = new Student(1, "Alex Cruz", 16, "Grade 10", "Rizal");
+            Console.WriteLine($"Person reference: {personReference.FullName}");
+            Console.WriteLine($"Person age: {personReference.Age}");
+
+            personReference = new Teacher(1, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Console.WriteLine($"Person reference: {personReference.FullName}");
+            Console.WriteLine($"Person age: {personReference.Age}");
+
+            // personReference.StudentId; // CS1061: derived-only members require a type check.
+
+            #endregion
+
+            #region -- Task 15: Practice Safe Type Checks --
+            Console.WriteLine("\n-- Task 15: Practice Safe Type Checks --");
+
+            List<Person> people = new List<Person>
+            {
+                new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal"),
+                new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10")
+            };
+
+            foreach (Person person in people)
+            {
+                if (person is Student s)
+                {
+                    Console.WriteLine($"Student ID: {s.StudentId} | {s.SchoolYear} - {s.Section}");
+                }
+                else if (person is Teacher t)
+                {
+                    Console.WriteLine($"Teacher ID: {t.TeacherId} | Handling: {t.YearHandling}");
+                }
+            }
+            #endregion
         }
     }
 }
