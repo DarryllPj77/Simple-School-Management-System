@@ -273,7 +273,46 @@ namespace Simple_School_Management_System
                     Console.WriteLine($"Teacher ID: {t.TeacherId} | Handling: {t.YearHandling}");
                 }
             }
+
             #endregion
+
+            #region -- Task 16: Introduce a Virtual Description --
+            Console.WriteLine("\n--Task 16: Introduce a Virtual Description--");
+            Person task16_Person = new Teacher(1, "Alex Cruz", 21, "Sex Education", "Grade 12");
+
+            Console.WriteLine(task16_Person.GetDetails());
+            #endregion
+
+            #region -- Task 17: Override Student Details -- 
+            Console.WriteLine("\n-- Task 17: Override Student Details --");
+            Student task17_person1 = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+            Person task17_person2 = new Student(1002, "Dolfo Batumbakal", 16, "Grade 10", "Rizal");
+
+            Console.WriteLine(task17_person1.GetDetails());
+            Console.WriteLine(task17_person2.GetDetails());
+
+            #endregion
+
+            #region -- Task 18: Override Teacher Details --
+            Console.WriteLine("\n--Task 18: Override Teacher Details--");
+            Teacher task18_person1 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Person task18_person2 = new Teacher(503, "Maria Isabel", 45, "Science", "Grade 10");
+
+            Console.WriteLine(task18_person1.GetDetails());
+            Console.WriteLine(task18_person2.GetDetails());
+
+            #endregion
+
+            #region -- Task 19: Overload Student Constructors --
+            Console.WriteLine("\n--Task 19: Overload Student Constructors--");
+            Student task_19_student1 = new Student(1002, "Jamie Lee"); // will produce default age, school year, and section 
+            Student task_19_student2 = new Student(1002, "Jamie Lee", 24, "Grade 12", "Kamote");
+
+            Console.WriteLine(task_19_student1.GetDetails());
+            Console.WriteLine(task_19_student2.GetDetails());
+
+            #endregion
+
         }
     }
 }

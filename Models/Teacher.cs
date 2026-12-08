@@ -39,5 +39,14 @@ namespace Simple_School_Management_System.Models
         }
 
         #endregion
+
+        #region Override Teacher Details
+
+        public override string GetDetails()
+        {
+            return $"Teacher: {TeacherId} | {FullName} | Age : {Age} | {SubjectSpecialty} (Handling : {YearHandling})";
+        }
+
+        #endregion
     }
 }

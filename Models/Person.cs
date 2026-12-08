@@ -38,5 +38,16 @@
         }
 
         #endregion
+
+        #region -- Introduce a virtual description --
+
+        public virtual string GetDetails()
+        {
+            return $"Name: {FullName} | Age: {Age}";
+        }
+
+        #endregion
+
+
     }
 }

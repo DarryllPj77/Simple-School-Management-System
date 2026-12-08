@@ -24,6 +24,15 @@ namespace Simple_School_Management_System.Models
 
         #endregion
 
+        #region -- Add the 2-Argument Constructor --
+        public Student(int studentId, string fullName)
+            : this(studentId, fullName, 16, "Grade 10", "Unassigned")
+        {
+        }
+
+
+        #endregion
+
         #region -- Methods --
 
         public void UpdateSchoolYear(string newSchoolYear)
@@ -36,6 +45,15 @@ namespace Simple_School_Management_System.Models
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(newSection);
             Section = newSection.Trim();
+        }
+
+        #endregion
+
+        #region -- Override Student Details --
+
+        public override string GetDetails()
+        {
+            return $"Student: {StudentId} | {FullName} | Age: {Age} | {SchoolYear} - {Section}";
         }
 
         #endregion
