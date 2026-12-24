@@ -30,7 +30,6 @@ namespace Simple_School_Management_System.Models
         {
         }
 
-
         #endregion
 
         #region -- Methods --

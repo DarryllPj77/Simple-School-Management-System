@@ -313,6 +313,22 @@ namespace Simple_School_Management_System
 
             #endregion
 
+            #region -- Task 20: Run Polymorphism Demonstration
+
+            Console.WriteLine("\n--Task 20: Run Polymorphism Demonstration--\"");
+            List<Person> people_task20 = new List<Person>
+            {
+                new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal"),
+                new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10")
+            };
+
+            foreach (Person person in people_task20)
+            {
+                Console.WriteLine(person.GetDetails());
+            }
+
+            #endregion
+
         }
     }
 }
