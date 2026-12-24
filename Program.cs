@@ -147,34 +147,34 @@ namespace Simple_School_Management_System
             #endregion
             #region -- Task 11: Create the Person Base Class --
 
-            Console.WriteLine("\nTask 11: Create the Person Base Class");
-            Person task11Person = new Person("Alex Cruz", 16);
-            Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
+            //Console.WriteLine("\nTask 11: Create the Person Base Class");
+            //Person task11Person = new Person("Alex Cruz", 16);
+            //Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
 
-            string personNameBeforeInvalidUpdate = task11Person.FullName;
-            int personAgeBeforeInvalidUpdate = task11Person.Age;
+            //string personNameBeforeInvalidUpdate = task11Person.FullName;
+            //int personAgeBeforeInvalidUpdate = task11Person.Age;
 
-            try
-            {
-                task11Person.Rename(" ");
-            }
-            catch (ArgumentException)
-            {
-                bool nameUnchanged = task11Person.FullName == personNameBeforeInvalidUpdate;
-                Console.WriteLine($"Invalid person name rejected; value unchanged: {nameUnchanged}");
-            }
+            //try
+            //{
+            //    task11Person.Rename(" ");
+            //}
+            //catch (ArgumentException)
+            //{
+            //    bool nameUnchanged = task11Person.FullName == personNameBeforeInvalidUpdate;
+            //    Console.WriteLine($"Invalid person name rejected; value unchanged: {nameUnchanged}");
+            //}
 
-            try
-            {
-                task11Person.UpdateAge(-4);
-            }
-            catch (ArgumentOutOfRangeException)
-            {
-                bool ageUnchanged = task11Person.Age == personAgeBeforeInvalidUpdate;
-                Console.WriteLine($"Invalid person age rejected; value unchanged: {ageUnchanged}");
-            }
+            //try
+            //{
+            //    task11Person.UpdateAge(-4);
+            //}
+            //catch (ArgumentOutOfRangeException)
+            //{
+            //    bool ageUnchanged = task11Person.Age == personAgeBeforeInvalidUpdate;
+            //    Console.WriteLine($"Invalid person age rejected; value unchanged: {ageUnchanged}");
+            //}
 
-            Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
+            //Console.WriteLine($"{task11Person.FullName} | {task11Person.Age}");
 
             #endregion
 
@@ -329,6 +329,39 @@ namespace Simple_School_Management_System
 
             #endregion
 
+            #region -- Task 23: Implement Role Overrides --
+            Console.WriteLine("\n-- Task 23: Implement Role Overrides --");
+
+            Person task_23_Student = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+            Person task_23_Teacher = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+
+            // Call GetRole() through Student and Teacher references (task23Student.GetRole()).
+            // Person task23PersonStudent = task_23_Student;
+            // Person task23PersonTeacher = task_23_Teacher;
+
+            Console.WriteLine(task_23_Student.GetRole());
+            Console.WriteLine(task_23_Teacher.GetRole());
+
+            Console.WriteLine("Role    | Details");
+            Console.WriteLine($"{task_23_Student.GetRole()} | {task_23_Student.GetDetails()}");
+            Console.WriteLine($"{task_23_Teacher.GetRole()} | {task_23_Teacher.GetDetails()}");
+
+            #endregion
+
+            #region -- Task 24: Test Abstract Polymorphism --
+            Console.WriteLine("\n--Task 24: Test Abstract Polymorphism--");
+            List<Person> people_task24 = new List<Person>()
+            {
+                new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal"),
+                new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10")
+            };
+
+            foreach (Person person in people_task24)
+            {
+                Console.WriteLine($"{person.GetRole()} | {person.GetDetails()}");
+            }
+
+            #endregion
         }
     }
 }

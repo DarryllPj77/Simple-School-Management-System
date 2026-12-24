@@ -1,6 +1,6 @@
 ﻿namespace Simple_School_Management_System.Models
 {
-    public class Person
+    public abstract class Person
     {
         #region -- Properties --
 
@@ -11,7 +11,7 @@
 
         #region -- Constructor Parameters --
 
-        public Person(string fullName, int age)
+        protected Person(string fullName, int age)
         {
             Rename(fullName);
             UpdateAge(age);
@@ -45,6 +45,12 @@
         {
             return $"Name: {FullName} | Age: {Age}";
         }
+
+        #endregion
+
+        #region -- Define Abstract Role --
+
+        public abstract string GetRole();
 
         #endregion
 

@@ -48,5 +48,15 @@ namespace Simple_School_Management_System.Models
         }
 
         #endregion
+
+        #region -- Implement Role Overrides --
+
+        public override string GetRole()
+        {
+            return "Teacher";
+        }
+
+        #endregion
+
     }
 }
