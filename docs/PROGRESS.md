@@ -10,9 +10,9 @@ This document records the implementation progress for the OOP practice roadmap. 
 
 ## Overall Status
 
-- Completed phases: 3 of 10
-- Current phase: Phase 3 — Inheritance
-- Remaining phases: 4 through 10
+- Completed phases: 5 of 10
+- Current phase: Phase 6 — Interfaces
+- Remaining phases: 6 through 10
 
 ## Phase 1 — Project Setup and Classes
 
@@ -102,27 +102,59 @@ feat: complete phase 3 - inheritance
 
 ## Phase 4 — Polymorphism
 
-**Status: Not started**
+**Status: Complete**
 
-Planned focus:
+### Completed Tasks
 
-- `virtual` members
-- `override` members
-- Method overloading
+- [x] Task 16 — Added virtual `Person.GetDetails()` behavior.
+- [x] Task 17 — Overrode details for `Student`.
+- [x] Task 18 — Overrode details for `Teacher`.
+- [x] Task 19 — Added the overloaded `Student` constructor with constructor chaining.
+- [x] Task 20 — Demonstrated runtime dispatch through a `List<Person>`.
 
-### Phase 5 — Abstraction
+### Concepts Practiced
 
-**Status: Not started**
+- `virtual` and `override` methods
+- Constructor overloading and chaining
+- Runtime polymorphism through base-class references
 
-Planned focus:
+### Milestone
 
-- Abstract classes
-- Abstract members
-- Shared abstractions
+```text
+feat: complete phase 4 - polymorphism
+```
 
-### Phase 6 — Interfaces
+## Phase 5 — Abstraction
 
-**Status: Not started**
+**Status: Complete**
+
+### Completed Tasks
+
+- [x] Task 21 — Made `Person` abstract with a protected constructor.
+- [x] Task 22 — Declared abstract `Person.GetRole()`.
+- [x] Task 23 — Implemented `GetRole()` in `Student` and `Teacher`.
+- [x] Task 24 — Tested abstract and virtual polymorphism through a `List<Person>`.
+
+### Concepts Practiced
+
+- Abstract classes and protected constructors
+- Abstract method contracts
+- Concrete overrides in derived classes
+- Polymorphic calls through base-class references
+
+### Milestone
+
+```text
+feat: complete tasks 21-24 in phase 5 - abstraction
+```
+
+## Phase 6 — Interfaces
+
+**Status: In progress**
+
+### Next Task
+
+- [ ] Task 25 — Create the `Interfaces/IDisplayInfo.cs` interface.
 
 Planned focus:
 
