@@ -10,9 +10,9 @@ This document records the implementation progress for the OOP practice roadmap. 
 
 ## Overall Status
 
-- Completed phases: 6 of 10
-- Current phase: Phase 7 — Object Relationships
-- Remaining phases: 7 through 10
+- Completed phases: 7 of 10
+- Current phase: Phase 8 — Service Classes
+- Remaining phases: 8 through 10
 
 ## Phase 1 — Project Setup and Classes
 
@@ -177,18 +177,33 @@ feat: complete phase 6 - interfaces
 
 ### Phase 7 — Object Relationships
 
-**Status: Not started**
+**Status: Complete**
 
-Planned focus:
+### Completed Tasks
 
-- IS-A relationships
-- HAS-A relationships
-- Composition
-- Object collaboration
+- [x] Task 31 — Created the `Course` entity with a validated ID and renameable name.
+- [x] Task 32 — Linked a course to a teacher and supported replacing the assigned teacher.
+- [x] Task 33 — Created an immutable `Enrollment` association holding student, course, and enrollment date references.
+- [x] Task 34 — Created the `School` aggregate with defensive collection snapshots and duplicate-safe add operations.
+- [x] Task 35 — Integrated students, teachers, courses, and enrollments in the school workflow.
+
+### Concepts Practiced
+
+- HAS-A relationships and object references
+- Association entities and immutable relationships
+- Aggregate ownership and defensive snapshots
+- Duplicate-safe collection management
+- End-to-end object collaboration
+
+### Milestone
+
+```text
+feat: complete phase 7 - object relationships
+```
 
 ### Phase 8 — Service Classes
 
-**Status: Not started**
+**Status: In progress**
 
 Planned focus:
 

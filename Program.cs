@@ -408,21 +408,161 @@ namespace Simple_School_Management_System
             #region -- Task 30: Implement Multiple Interface References --
 
             Console.WriteLine("\n-- Task 30: Implement Multiple Interface References --");
-            Teacher task30_Teacher1 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
-            Teacher task30_Teacher2 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Teacher task30_Teacher = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
 
-            IDisplayInfo displayRef1 = task30_Teacher1;
-            IDisplayInfo displayRef2 = task30_Teacher2;
-            ITeachCourse teachRef1 = task30_Teacher1;
-            ITeachCourse teachRef2 = task30_Teacher2;
+            IDisplayInfo displayRef1 = task30_Teacher;
+            IDisplayInfo displayRef2 = task30_Teacher;
+            ITeachCourse teachRef1 = task30_Teacher;
+            ITeachCourse teachRef2 = task30_Teacher;
 
             Console.WriteLine(displayRef1.GetDisplayInfo());
             Console.WriteLine($"Assignment successful: {teachRef1.AssignCourse(501)}");
-            Console.WriteLine($"Duplicate assignment: {teachRef1.AssignCourse(501)}");
-            Console.WriteLine(displayRef2.GetDisplayInfo());
-            Console.WriteLine($"Assignment successful: {teachRef2.AssignCourse(501)}");
             Console.WriteLine($"Duplicate assignment: {teachRef2.AssignCourse(501)}");
+            Console.WriteLine(displayRef2.GetDisplayInfo());
 
+            #endregion
+
+
+            #region -- Task 31: Create the Course Entity --
+
+            Console.WriteLine("\n-- Task 31: Create the Course Entity --");
+            Course task31_Course = new Course(201, "Mathematics");
+
+            Console.WriteLine($"Course: {task31_Course.CourseId} | {task31_Course.CourseName}");
+
+            task31_Course.Rename("  Advanced Mathematics  ");
+            Console.WriteLine($"Course: {task31_Course.CourseId} | {task31_Course.CourseName}");
+
+            try
+            {
+                _ = new Course(0, "Physics");
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine($"Rejected invalid ID: {ex.ParamName}");
+            }
+
+            try
+            {
+                task31_Course.Rename("   ");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Rejected blank name: {ex.ParamName}");
+            }
+
+            #endregion
+
+            #region -- Task 32: Link a Teacher to a Course --
+            Console.WriteLine("\n-- Task 32: Link a Teacher to a Course --");
+
+            Course task32_Course = new Course(201, "Mathematics");
+            Teacher task32_Teacher1 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Teacher task32_Teacher2 = new Teacher(502, "Jose Reyes", 40, "Applied Math", "Grade 10");
+
+            // Assign first teacher
+            task32_Course.AssignTeacher(task32_Teacher1);
+            Console.WriteLine($"{task32_Course.CourseName} teacher: {task32_Course.AssignedTeacher?.FullName}");
+
+            // Replace with second teacher
+            task32_Course.AssignTeacher(task32_Teacher2);
+            Console.WriteLine($"{task32_Course.CourseName} teacher: {task32_Course.AssignedTeacher?.FullName}");
+
+            // Reject null teacher
+            try
+            {
+                task32_Course.AssignTeacher(null!);
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Rejected null teacher: {ex.ParamName}");
+            }
+            #endregion
+
+            #region -- Task 33: Create Enrollment Entity --
+            Console.WriteLine("\n-- Task 33: Create Enrollment Entity --");
+
+            Student task33_Student = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+            Course task33_Course = new Course(201, "Mathematics");
+            DateTime task33_EnrolledDate = new DateTime(2026, 12, 26);
+
+            Enrollment task33_Enrollment = new Enrollment(task33_Student, task33_Course, task33_EnrolledDate);
+
+            Console.WriteLine($"Enrollment: {task33_Enrollment.Student.FullName} -> {task33_Enrollment.Course.CourseName}");
+            Console.WriteLine($"Same Student reference: {ReferenceEquals(task33_Student, task33_Enrollment.Student)}");
+            Console.WriteLine($"Same Course reference: {ReferenceEquals(task33_Course, task33_Enrollment.Course)}");
+            Console.WriteLine($"Enrolled On: {task33_Enrollment.EnrolledOn:yyyy-MM-dd}");
+
+            // Verify null student throws ArgumentNullException
+            try
+            {
+                _ = new Enrollment(null!, task33_Course, task33_EnrolledDate);
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Rejected null student: {ex.ParamName}");
+            }
+
+            // Verify null course throws ArgumentNullException
+            try
+            {
+                _ = new Enrollment(task33_Student, null!, task33_EnrolledDate);
+            }
+            catch (ArgumentNullException ex)
+            {
+                Console.WriteLine($"Rejected null course: {ex.ParamName}");
+            }
+            #endregion
+
+            #region -- Task 34: Create the School Aggregate --
+            Console.WriteLine("\n-- Task 34: Create the School Aggregate --");
+
+            School task34_School = new School("  Central High  ");
+            Console.WriteLine(task34_School.GetSummary());
+
+            // Verify blank school name throws ArgumentException
+            try
+            {
+                _ = new School("   ");
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Rejected blank school name: {ex.ParamName}");
+            }
+
+            // Verify external callers cannot cast snapshot to List<Student> to mutate state
+            IReadOnlyList<Student> task34_StudentsSnapshot = task34_School.Students;
+            Console.WriteLine($"Snapshot is mutable List<Student>: {task34_StudentsSnapshot is List<Student>}");
+            Console.WriteLine($"Students count remains: {task34_School.Students.Count}");
+            #endregion
+
+            #region -- Task 35: Integrate School Aggregate Workflow --
+            Console.WriteLine("\n-- Task 35: Integrate School Aggregate Workflow --");
+
+            School task35_School = new School("Central High");
+
+            Student task35_Student1 = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+            Teacher task35_Teacher1 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Course task35_Course1 = new Course(201, "Mathematics");
+
+            // Link teacher to course
+            task35_Course1.AssignTeacher(task35_Teacher1);
+
+            // Add entities to school
+            Console.WriteLine($"Added student: {task35_School.AddStudent(task35_Student1)}");
+            Console.WriteLine($"Duplicate student: {task35_School.AddStudent(task35_Student1)}");
+
+            Console.WriteLine($"Added teacher: {task35_School.AddTeacher(task35_Teacher1)}");
+            Console.WriteLine($"Added course: {task35_School.AddCourse(task35_Course1)}");
+
+            // Create and add enrollment
+            Enrollment task35_Enrollment1 = new Enrollment(task35_Student1, task35_Course1, new DateTime(2026, 12, 26));
+            Console.WriteLine($"Added enrollment: {task35_School.AddEnrollment(task35_Enrollment1)}");
+            Console.WriteLine($"Duplicate enrollment: {task35_School.AddEnrollment(task35_Enrollment1)}");
+
+            // Print summary
+            Console.WriteLine(task35_School.GetSummary());
+            Console.WriteLine($"Course: {task35_Course1.CourseName} | Teacher: {task35_Course1.AssignedTeacher?.FullName}");
             #endregion
         }
     }
