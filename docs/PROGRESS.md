@@ -158,6 +158,8 @@ feat: complete tasks 21-24 in phase 5 - abstraction
 - [x] Task 26 — Implemented and demonstrated `IDisplayInfo` for students and teachers.
 - [x] Task 27 — Created the `IEnrollable` enrollment contract.
 - [x] Task 28 — Implemented student course enrollment with duplicate and invalid-ID checks.
+- [x] Task 29 — Created the `ITeachCourse` contract for assigning courses to teachers.
+- [x] Task 30 — Demonstrated a teacher through `IDisplayInfo` and `ITeachCourse` references, including duplicate assignment behavior.
 
 ### Concepts Practiced
 
@@ -165,6 +167,7 @@ feat: complete tasks 21-24 in phase 5 - abstraction
 - Implementing multiple interfaces on a class
 - Using interface references to access shared behavior
 - Encapsulating enrollment state and returning read-only snapshots
+- Independent teacher course assignments and duplicate prevention
 
 ### Milestone
 

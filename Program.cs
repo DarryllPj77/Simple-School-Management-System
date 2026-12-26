@@ -404,6 +404,26 @@ namespace Simple_School_Management_System
             }
             Console.WriteLine($"Internal state still contains 101: {task28Student.GetEnrolledCourseIds().Contains(101)}");
             #endregion
+
+            #region -- Task 30: Implement Multiple Interface References --
+
+            Console.WriteLine("\n-- Task 30: Implement Multiple Interface References --");
+            Teacher task30_Teacher1 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+            Teacher task30_Teacher2 = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+
+            IDisplayInfo displayRef1 = task30_Teacher1;
+            IDisplayInfo displayRef2 = task30_Teacher2;
+            ITeachCourse teachRef1 = task30_Teacher1;
+            ITeachCourse teachRef2 = task30_Teacher2;
+
+            Console.WriteLine(displayRef1.GetDisplayInfo());
+            Console.WriteLine($"Assignment successful: {teachRef1.AssignCourse(501)}");
+            Console.WriteLine($"Duplicate assignment: {teachRef1.AssignCourse(501)}");
+            Console.WriteLine(displayRef2.GetDisplayInfo());
+            Console.WriteLine($"Assignment successful: {teachRef2.AssignCourse(501)}");
+            Console.WriteLine($"Duplicate assignment: {teachRef2.AssignCourse(501)}");
+
+            #endregion
         }
     }
 }

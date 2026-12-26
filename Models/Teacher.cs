@@ -3,13 +3,14 @@ using Simple_School_Management_System.Interfaces;
 namespace Simple_School_Management_System.Models
 {
     // Represents a teacher, including teaching specialty and assigned year.
-    public class Teacher : Person, IDisplayInfo
+    public class Teacher : Person, IDisplayInfo, ITeachCourse
     {
         #region -- Properties --
 
         public int TeacherId { get; }
         public string SubjectSpecialty { get; private set; } = string.Empty;
         public string YearHandling { get; private set; } = string.Empty;
+        private readonly HashSet<int> _assignedCourseIds = new HashSet<int>();
 
         #endregion
 
@@ -71,5 +72,19 @@ namespace Simple_School_Management_System.Models
 
         #endregion
 
+        #region -- Implement Multiple Interface References --
+
+        public bool AssignCourse(int courseId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(courseId);
+            return _assignedCourseIds.Add(courseId);
+        }
+
+        public IReadOnlyCollection<int> GetAssignedCourseIds()
+        {
+            return _assignedCourseIds.ToArray();
+        }
+
+        #endregion
     }
 }
