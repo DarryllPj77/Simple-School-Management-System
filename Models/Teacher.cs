@@ -1,6 +1,9 @@
+using Simple_School_Management_System.Interfaces;
+
 namespace Simple_School_Management_System.Models
 {
-    public class Teacher : Person
+    // Represents a teacher, including teaching specialty and assigned year.
+    public class Teacher : Person, IDisplayInfo
     {
         #region -- Properties --
 
@@ -54,6 +57,16 @@ namespace Simple_School_Management_System.Models
         public override string GetRole()
         {
             return "Teacher";
+        }
+
+        #endregion
+
+        #region -- Implement IDisplayInfo --
+
+        // Provides the teacher's formatted details through the display contract.
+        public string GetDisplayInfo()
+        {
+            return GetDetails();
         }
 
         #endregion

@@ -1,7 +1,9 @@
+using Simple_School_Management_System.Interfaces;
 using Simple_School_Management_System.Models;
 
 namespace Simple_School_Management_System
 {
+    // Runs the console demonstrations for the OOP workshop tasks.
     public class Program
     {
         public static void Main(string[] args)
@@ -361,6 +363,46 @@ namespace Simple_School_Management_System
                 Console.WriteLine($"{person.GetRole()} | {person.GetDetails()}");
             }
 
+            #endregion
+
+            #region -- Task 26: Implement IDisplayInfo --
+            // Demonstrates display behavior through interface references.
+            Console.WriteLine("\n-- Task 26: Implement IDisplayInfo --");
+
+            IDisplayInfo task26_Student = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+            IDisplayInfo task26_Teacher = new Teacher(501, "Maria Santos", 35, "Mathematics", "Grade 10");
+
+            Console.WriteLine(task26_Student.GetDisplayInfo());
+            Console.WriteLine(task26_Teacher.GetDisplayInfo());
+
+            #endregion
+
+            #region -- Task 28: Implement Student Enrollment --
+            // Demonstrates successful, duplicate, and invalid enrollment behavior.
+            Console.WriteLine("\n-- Task 28: Implement Student Enrollment --");
+
+            Student task28Student = new Student(1001, "Alex Cruz", 16, "Grade 10", "Rizal");
+
+            Console.WriteLine($"First enrollment: {task28Student.EnrollInCourse(101)}");
+            Console.WriteLine($"Duplicate enrollment: {task28Student.EnrollInCourse(101)}");
+
+            // Verify invalid courseId throws ArgumentOutOfRangeException
+            try
+            {
+                task28Student.EnrollInCourse(0);
+            }
+            catch (ArgumentOutOfRangeException ex)
+            {
+                Console.WriteLine($"Rejected invalid course ID: {ex.ParamName}");
+            }
+
+            // Verify snapshot cannot mutate internal student state
+            IReadOnlyCollection<int> snapshot = task28Student.GetEnrolledCourseIds();
+            if (snapshot is int[] arraySnapshot)
+            {
+                arraySnapshot[0] = 999;
+            }
+            Console.WriteLine($"Internal state still contains 101: {task28Student.GetEnrolledCourseIds().Contains(101)}");
             #endregion
         }
     }

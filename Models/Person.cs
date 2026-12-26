@@ -1,5 +1,6 @@
 ﻿namespace Simple_School_Management_System.Models
 {
+    // Owns identity and shared behavior inherited by every person type.
     public abstract class Person
     {
         #region -- Properties --

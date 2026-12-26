@@ -10,9 +10,9 @@ This document records the implementation progress for the OOP practice roadmap. 
 
 ## Overall Status
 
-- Completed phases: 5 of 10
-- Current phase: Phase 6 — Interfaces
-- Remaining phases: 6 through 10
+- Completed phases: 6 of 10
+- Current phase: Phase 7 — Object Relationships
+- Remaining phases: 7 through 10
 
 ## Phase 1 — Project Setup and Classes
 
@@ -150,17 +150,27 @@ feat: complete tasks 21-24 in phase 5 - abstraction
 
 ## Phase 6 — Interfaces
 
-**Status: In progress**
+**Status: Complete**
 
-### Next Task
+### Completed Tasks
 
-- [ ] Task 25 — Create the `Interfaces/IDisplayInfo.cs` interface.
+- [x] Task 25 — Created the `IDisplayInfo` display contract.
+- [x] Task 26 — Implemented and demonstrated `IDisplayInfo` for students and teachers.
+- [x] Task 27 — Created the `IEnrollable` enrollment contract.
+- [x] Task 28 — Implemented student course enrollment with duplicate and invalid-ID checks.
 
-Planned focus:
+### Concepts Practiced
 
-- Interface contracts
-- Multiple interfaces
-- CAN-DO behavior
+- Interface contracts and CAN-DO behavior
+- Implementing multiple interfaces on a class
+- Using interface references to access shared behavior
+- Encapsulating enrollment state and returning read-only snapshots
+
+### Milestone
+
+```text
+feat: complete phase 6 - interfaces
+```
 
 ### Phase 7 — Object Relationships
 

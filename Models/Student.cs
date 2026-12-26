@@ -1,12 +1,22 @@
+
+
+
+
+using Simple_School_Management_System.Interfaces;
+
 namespace Simple_School_Management_System.Models
 {
-    public class Student : Person
+    // Represents a student, including academic placement and course enrollment.
+    public class Student : Person, IDisplayInfo, IEnrollable
     {
         #region -- Properties --
 
         public int StudentId { get; }
         public string SchoolYear { get; private set; } = string.Empty;
         public string Section { get; private set; } = string.Empty;
+
+        // Stores unique course IDs for this student's enrollments.
+        private readonly HashSet<int> _courseIds = new HashSet<int>();
 
         #endregion
 
@@ -62,6 +72,33 @@ namespace Simple_School_Management_System.Models
         public override string GetRole()
         {
             return "Student";
+        }
+
+        #endregion
+
+        #region -- Implement IDisplayInfo --
+
+        // Provides the student's formatted details through the display contract.
+        public string GetDisplayInfo()
+        {
+            return GetDetails();
+        }
+
+        #endregion
+
+        #region -- Implement Student Enrollment --
+
+        // Adds a course once and reports whether the enrollment was new.
+        public bool EnrollInCourse(int courseId)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(courseId);
+            return _courseIds.Add(courseId);
+        }
+
+        // Returns a snapshot so callers cannot change the internal enrollment set.
+        public IReadOnlyCollection<int> GetEnrolledCourseIds()
+        {
+            return _courseIds.ToArray();
         }
 
         #endregion
